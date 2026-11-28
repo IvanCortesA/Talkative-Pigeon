@@ -1,6 +1,5 @@
+package security;
 //required imports for encryption
-
-
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -57,6 +56,28 @@ public class Encryption {
             spec.clearPassword();
         }
     }
+
+    // Random conversation key.
+    public static SecretKey newConversationKey()
+    {
+        byte[] k = new byte[KEY_BITS / 8];
+        RANDOM.nextBytes(k);
+        return new SecretKeySpec(k, "AES");
+    }
+
+    // AAD binds a message to its conversation and the sender.
+    public static String messageAad(long conversationId, long senderId)
+    {
+        return "msg|" + conversationId + "|" + senderId;
+    }
+
+    // AAD for wrapped keys: binds a wrapped key to one conversation and one user.
+    public static String keyAad(long conversationId, long userId)
+    {
+        return "key|" + conversationId + "|" + userId;
+    }
+
+
     /*
     encrypt method:
     1. create a random 12-byte IV.
@@ -64,7 +85,7 @@ public class Encryption {
        algorithm, mode, padding. GCM turns AES into a stream-style cipher(no padding is needed).
     3. convert the string of the message into bytes first (The cyphertext)
        UTF-8 explicitly so emoji and accents survive on any computer.
-    4. package the IV and cypher text in a ByteBuffer to allow us to store it in the database
+    4. package the IV and cipher text in a ByteBuffer to allow us to store it in the database
 
 
     */
@@ -74,7 +95,7 @@ public class Encryption {
 
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, iv));
-        cipher.updateAAD(conversationId.getBytes(StandardCharsets.UTF_8)); 
+        cipher.updateAAD(conversationId.getBytes(StandardCharsets.UTF_8));
         //"additional authenticated data."
         // This binds the message to its conversation
 
@@ -83,6 +104,29 @@ public class Encryption {
         ByteBuffer out = ByteBuffer.allocate(iv.length + ciphertext.length);
         out.put(iv).put(ciphertext);
         return Base64.getEncoder().encodeToString(out.array());
+    }
 
+    public String decrypt(String encoded, String aad) throws GeneralSecurityException
+    {
+        byte[] all = Base64.getDecoder().decode(encoded);
+        if (all.length < IV_BYTES + TAG_BITS / 8)
+        {
+            throw new GeneralSecurityException("Ciphertext too short");
+        }
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, all, 0, IV_BYTES));
+        cipher.updateAAD(aad.getBytes(StandardCharsets.UTF_8));
+        byte[] pt = cipher.doFinal(all, IV_BYTES, all.length - IV_BYTES);
+        return new String(pt, StandardCharsets.UTF_8);
+    }
+
+    // Encrypt a conversation key under the key.
+    public String wrap(SecretKey conversationKey, String aad) throws GeneralSecurityException {
+        return encrypt(Base64.getEncoder().encodeToString(conversationKey.getEncoded()), aad);
+    }
+
+    public SecretKey unwrap(String wrapped, String aad) throws GeneralSecurityException {
+        byte[] raw = Base64.getDecoder().decode(decrypt(wrapped, aad));
+        return new SecretKeySpec(raw, "AES");
     }
 }
