@@ -19,7 +19,7 @@ This first prototype is the user interface with sample data. You can sign in (no
 | Editor | Visual Studio Code (with Live Share for pair programming) |
 | Version control | Git and GitHub |
 | Hosting (planned) | TODO|
-| Database (planned) | SQLite |
+| Database | SQLite |
 ## How to run
 
 **You need:** a JDK (the version set by `maven.compiler.release` in `pom.xml`) and Maven. Maven must be installed and added to your PATH.
@@ -39,6 +39,3 @@ This first prototype is the user interface with sample data. You can sign in (no
 
 You can also run `Launcher.java` from VS Code or your preferred IDE.
 
-## Architecture Diagram
-
-![alt text](MessegerArchitecture.drawio.png)
