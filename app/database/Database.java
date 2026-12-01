@@ -46,13 +46,17 @@ public class Database{
             CREATE TABLE IF NOT EXISTS Users 
             ( user_id INTEGER PRIMARY KEY AUTOINCREMENT, 
              username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, 
-             display_name TEXT, profile_picture TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);""";
+             display_name TEXT, profile_picture TEXT,
+             created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+             kdf_salt TEXT NOT NULL
+             );""";
 
         String conversations = """ 
                 CREATE TABLE IF NOT EXISTS Conversations 
                 ( conversation_id INTEGER PRIMARY KEY AUTOINCREMENT, 
                  conversation_name TEXT, conversation_type TEXT NOT NULL CHECK
                 (conversation_type IN ('individual', 'group')), 
+                wrapped_key TEXT NOT NULL,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP);""";
 
         String members = """ 

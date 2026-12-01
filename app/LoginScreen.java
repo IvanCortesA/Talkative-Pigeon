@@ -5,6 +5,8 @@ Class for the login screen of the Connect Messaging App
 */
 
 //required imports
+import java.util.function.BiPredicate;
+
 import javafx.scene.control.Button;
 import javafx.scene.control.Control;
 import javafx.scene.control.Label;
@@ -19,7 +21,7 @@ import javafx.scene.layout.VBox;
 
 public class LoginScreen extends HBox {
     
-    public LoginScreen(Runnable onSignIn){ //login screen constructor, the parameter is the next page that will be loaded when the user signs in
+    public LoginScreen(BiPredicate<String, char[]> onSignIn){ //login screen constructor, the parameter is the next page that will be loaded when the user signs in
             StackPane formPane = new StackPane(buildForm(onSignIn));
             formPane.getStyleClass().add("login-pane");
             HBox.setHgrow(formPane, Priority.ALWAYS);
@@ -50,7 +52,7 @@ public class LoginScreen extends HBox {
         return panel;
 
     }
-    private VBox buildForm(Runnable onSignIn) { // thsi panel conatins the login form
+    private VBox buildForm(BiPredicate<String, char[]> onSignIn) { // thsi panel conatins the login form
         
         Label heading = new Label("Welcome back");
         heading.getStyleClass().add("heading");
@@ -70,8 +72,17 @@ public class LoginScreen extends HBox {
         signIn.setMaxWidth(Double.MAX_VALUE);
         signIn.setDefaultButton(true);
         
-        signIn.setOnAction(e -> onSignIn.run()); //sigin button action
- 
+        
+        Label error = new Label();
+        error.getStyleClass().add("subtle");
+
+        signIn.setOnAction(e -> { //sigin button action
+            boolean ok = onSignIn.test(username.getText().trim(), password.getText().toCharArray());
+            password.clear();
+            if (!ok) error.setText("Incorrect username or password.");
+        });
+        
+        
         /* vbox container fo password and username fields */
         VBox form = new VBox(20,
                 new VBox(8, heading, sub),

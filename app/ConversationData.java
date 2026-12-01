@@ -41,6 +41,8 @@ public class ConversationData{
         {"Sony", "Did you finish the project?"}
     };
 
+   
+
     private static int currentUserId = -1; // user_id of the signed-in user, set by getSampleConversations()
 
     // The user_id of the person using the app. ChatPanel uses it as the sender of the messages we send.
@@ -48,11 +50,11 @@ public class ConversationData{
         return currentUserId;
     }
 
+    public static void setCurrentUserId(int id) { currentUserId = id; }
+
     // Loads the conversation list (and each conversation's messages) from the database.
     public static List<Conversation> getSampleConversations(){
         List<Conversation> conversations = new ArrayList<>();
-
-        currentUserId = findOrCreateUser("sample_me", "Me");
         if (currentUserId < 0){
             System.out.println("Could not load the signed-in user from the database.");
             return conversations;

@@ -106,18 +106,22 @@ public class Encryption {
         return Base64.getEncoder().encodeToString(out.array());
     }
 
-    public String decrypt(String encoded, String aad) throws GeneralSecurityException
+    public String decrypt(String encoded, String aad) throws GeneralSecurityException 
+    //the decrypt method takes the encoded ciphertext and the additional authenticated data (AAD) as input, and returns the decrypted plaintext. 
+    // It first decodes the Base64-encoded string into a byte array, then extracts the IV and ciphertext from the byte array. 
+    // It initializes a cipher in decryption mode with the same key and IV, and updates it with the AAD. 
+    // Finally, it decrypts the ciphertext and returns the resulting plaintext as a string.
     {
         byte[] all = Base64.getDecoder().decode(encoded);
-        if (all.length < IV_BYTES + TAG_BITS / 8)
+        if (all.length < IV_BYTES + TAG_BITS / 8) //check that the ciphertext is long enough to contain the IV and tag
         {
             throw new GeneralSecurityException("Ciphertext too short");
         }
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
-        cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, all, 0, IV_BYTES));
+        cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, all, 0, IV_BYTES)); //initialize the cipher in decryption mode with the same key and IV
         cipher.updateAAD(aad.getBytes(StandardCharsets.UTF_8));
-        byte[] pt = cipher.doFinal(all, IV_BYTES, all.length - IV_BYTES);
-        return new String(pt, StandardCharsets.UTF_8);
+        byte[] pt = cipher.doFinal(all, IV_BYTES, all.length - IV_BYTES); //decrypt the ciphertext and return the resulting plaintext as a string
+        return new String(pt, StandardCharsets.UTF_8); //convert the decrypted byte array back to a string using UTF-8 encoding
     }
 
     // Encrypt a conversation key under the key.
