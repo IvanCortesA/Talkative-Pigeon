@@ -22,7 +22,7 @@ public class ChatPanel extends BorderPane {
     private final Label nameLabel = new Label("Select a conversation");
     private Conversation current;
 
-    //This method builds the panel with the available elements
+    // Build the conversation header, scrollable message area, and send controls.
     public ChatPanel() {
         // Set up the header that changes to the name of the other user
         nameLabel.getStyleClass().add("chat-name");

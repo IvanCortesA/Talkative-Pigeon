@@ -10,7 +10,7 @@ import javafx.scene.layout.VBox;
 public class ChatScreen extends BorderPane {
 
     public ChatScreen() {
-        //create the side panel to place the conversations
+        // Build the fixed-width conversation sidebar.
         getStyleClass().add("chat-root");
         VBox sidebar = new VBox(20);
         sidebar.getStyleClass().add("sidebar");
@@ -25,7 +25,7 @@ public class ChatScreen extends BorderPane {
         ChatPanel chatPanel = new ChatPanel();
 
         VBox conversations = new VBox(10);
-        //create the list of conversations that will be displayed on the sidebar panel
+        // Add one selectable row for each database conversation.
         for (Conversation conversation : ConversationData.getSampleConversations()){
             Label conversationLabel = new Label(conversation.getname() + "\n" + conversation.getlastMessage());
 
@@ -36,7 +36,7 @@ public class ChatScreen extends BorderPane {
             conversations . getChildren().add(conversationLabel);
         }
        
-        sidebar.getChildren().addAll(appTitle, messagesTitle, conversations);// use the previous list to build the panel
+        sidebar.getChildren().addAll(appTitle, messagesTitle, conversations);
         setLeft(sidebar);
         setCenter(chatPanel);
 

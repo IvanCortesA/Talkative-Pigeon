@@ -9,8 +9,10 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class Main extends Application { 
+    // The scene remains active so its root can switch between login and chat views.
     private Scene scene;
 
+    // Create the primary window, load styles, and show the login screen.
     @Override
     public void start(Stage stage) {
 
@@ -23,17 +25,17 @@ public class Main extends Application {
             getClass().getResource("/Styles/ChatStyles.css").toExternalForm()
         );
 
-    
-
         stage.setTitle("TalkativePigeon - Messaging App");
         stage.setMinWidth(800);
         stage.setMinHeight(520);
         stage.setScene(scene);
         stage.show();
 }
+    // Replace the login view with the main chat view.
     private void showChatScreen() {
         scene.setRoot(new ChatScreen());
     }
+        // Verify credentials, remember the signed-in user, and open the chat view.
         private boolean trySignIn(String username, char[] password) {
             int userId = security.LoginService.signIn(username, password);
             if (userId < 0) return false;
@@ -41,6 +43,7 @@ public class Main extends Application {
             showChatScreen();
             return true;
         }
+    // Standard Java entry point that hands startup control to JavaFX.
     public static void main(String[] args) {
         launch(args); 
     }

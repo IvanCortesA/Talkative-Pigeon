@@ -7,6 +7,7 @@ import javax.crypto.SecretKey;
 
 public final class SessionKeys {
     
+    // Encryption key derived from the signed-in user's password and database salt.
     private static Encryption master;
 
     private SessionKeys() {} 

@@ -25,8 +25,9 @@ public class LoginScreen extends HBox {
             StackPane formPane = new StackPane(buildForm(onSignIn));
             formPane.getStyleClass().add("login-pane");
             HBox.setHgrow(formPane, Priority.ALWAYS);
-            getChildren().addAll(buildBrandPanel(), formPane);// attach chilfren to scene
+            getChildren().addAll(buildBrandPanel(), formPane);
     }
+    // Build the fixed-width decorative panel shown at the left of the login screen.
     private VBox buildBrandPanel(){  
         //this is a side panel with the app name and logo
         
@@ -52,7 +53,8 @@ public class LoginScreen extends HBox {
         return panel;
 
     }
-    private VBox buildForm(BiPredicate<String, char[]> onSignIn) { // thsi panel conatins the login form
+    // Build the username/password form and its sign-in error state.
+    private VBox buildForm(BiPredicate<String, char[]> onSignIn) {
         
         Label heading = new Label("Welcome back");
         heading.getStyleClass().add("heading");
@@ -83,7 +85,7 @@ public class LoginScreen extends HBox {
         });
         
         
-        /* vbox container fo password and username fields */
+        // Group the heading and labeled controls into one centered form column.
         VBox form = new VBox(20,
                 new VBox(8, heading, sub),
                 labelled("Username", username),

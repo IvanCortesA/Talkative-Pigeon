@@ -12,10 +12,11 @@ public class Conversation {
     private final String name;
     private String lastMessage = "";
 
-    //ChatPanel class reads this list to draw the bubbles purple and grey.
+    // ChatPanel reads this list to draw outgoing and incoming message bubbles.
     private final List<Message> messages = new ArrayList<>();
 
-    public Conversation(int id, String name ){ //contructor for the conversation object
+    // Create a conversation from its database identifier and display name.
+    public Conversation(int id, String name ){
         this.name = name;
         this.id = id;
     }
@@ -37,7 +38,7 @@ public class Conversation {
         return id;
     }
 
-        //Adds a message to this conversation (used when loading from the database and when we send one)
+    // Append a message and update the preview shown in the conversation sidebar.
     public void addMessage(Message m) {
         messages.add(m);
         lastMessage = m.getText();

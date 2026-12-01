@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import security.Encryption;
 
 class EncryptionTest {
+    // Shared key and authentication context for encryption behavior tests.
     private final SecretKey k = Encryption.newConversationKey();
     private final Encryption enc = new Encryption(k);
     private final String aad = Encryption.messageAad(1, 2);
